@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff9ef"><title>Little Daylight — Make a little story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell" id="app">
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Little Daylight home"><span class="brand-mark">✿</span><span>little<span class="brand-sun">daylight</span></span></a>
+  <div class="world-title"><span class="weather">☀️</span><div><b id="locationTitle">Sunny-side Home</b><small id="locationSub">A cozy place to begin</small></div><span class="chevron">⌄</span></div>
+  <div class="top-actions"><button class="icon-button" id="soundBtn" title="Toggle sounds">♫</button><button class="icon-button save-button" id="saveBtn" title="Save your world">▣</button><div class="save-status" id="saveStatus">All saved</div><button class="avatar-button" id="openCharacters" aria-label="Open character collection"><span id="avatarMini">👧🏽</span><span class="online-dot"></span></button></div>
+</header>
+<div class="workspace">
+<aside class="rail">
+  <button class="rail-item active" data-view="home"><span>⌂</span><small>Play</small></button>
+  <button class="rail-item" data-view="map"><span>▦</span><small>Explore</small></button>
+  <button class="rail-item" data-view="characters"><span>☺</span><small>People</small></button>
+  <button class="rail-item" data-view="inventory"><span>▧</span><small>Bag</small><i id="bagCount">0</i></button>
+  <button class="rail-item" data-view="decorate"><span>✳</span><small>Make</small></button>
+  <div class="rail-spacer"></div><button class="rail-item" data-view="settings"><span>⚙</span><small>More</small></button>
+</aside>
+<main class="main-content">
+  <section class="scene-toolbar"><div><div class="eyebrow" id="districtTag">HOME · SUNBEAM LANE</div><h1 id="sceneHeading">A lovely little morning</h1></div><div class="scene-tools"><button class="soft-button" id="mapButton">🗺️ <span>Go somewhere</span></button><button class="soft-button decorate-toggle" id="decorateButton">✳ <span>Decorate</span></button></div></section>
+  <section class="play-layout">
+    <div class="scene-wrap">
+      <div class="scene" id="scene" aria-label="Interactive room">
+        <div class="scene-sunlight"></div><div class="wall"><div class="wall-shelf"><span>📚</span><span>🪴</span><span>🖼️</span></div><div class="window"><div class="window-sky"><span>☁</span><span>☁</span></div><div class="window-sill"></div></div><div class="wall-art">🌼<small>take it<br>easy</small></div><div class="wall-clock">10:24</div></div>
+        <div class="floor"><div class="floor-rug"></div></div>
+        <div class="furniture sofa" data-object="sofa"><div class="sofa-back"></div><div class="sofa-seat"></div><div class="sofa-arm left"></div><div class="sofa-arm right"></div><span class="pillow">🌼</span></div>
+        <div class="furniture bookcase" data-object="bookcase"><div class="bookcase-top">🪴</div><div class="books">📕📗📙</div><div class="books">📘📕🧸</div></div>
+        <div class="furniture coffee-table" data-object="table"><div class="table-top"><span class="fruit">🍊</span><span class="tea">☕</span></div><div class="table-leg"></div></div>
+        <div class="furniture plant" data-object="plant"><span>🪴</span></div>
+        <div class="furniture lamp" data-object="lamp"><span>💡</span></div>
+        <div class="furniture tv" data-object="tv"><span>📺</span></div>
+        <div class="character char-one" data-character="0" draggable="false"><div class="char-shadow"></div><div class="char-body"><div class="char-legs"></div><div class="char-shirt">♡</div><div class="char-neck"></div><div class="char-head"><div class="hair"></div><div class="face"><i class="eye left-eye"></i><i class="eye right-eye"></i><i class="smile"></i><i class="freckles">··</i></div></div></div><span class="char-name">Mila</span></div>
+        <div class="character char-two" data-character="1" draggable="false"><div class="char-shadow"></div><div class="char-body"><div class="char-legs"></div><div class="char-shirt blue-shirt">✦</div><div class="char-neck"></div><div class="char-head"><div class="hair curly"></div><div class="face"><i class="eye left-eye"></i><i class="eye right-eye"></i><i class="smile"></i></div></div></div><span class="char-name">Theo</span></div>
+        <div class="pet" data-object="pet" title="Pip the cat"><span>🐱</span><small>Pip</small></div>
+        <div class="scene-item item-cookie" data-object="cookie">🍪</div><div class="scene-item item-book" data-object="book">📖</div><div class="scene-item item-ball" data-object="ball">🏀</div>
+        <div class="scene-drop-hint" id="dropHint">Drop it anywhere to make it yours</div>
+        <div class="scene-toast" id="sceneToast"></div>
+      </div>
+      <div class="scene-caption"><span><i class="green-dot"></i> Your story, your way</span><span>↔ Drag people & things around</span></div>
+    </div>
+    <aside class="side-panel" id="sidePanel">
+      <div class="panel-head"><div><span class="eyebrow">RIGHT NOW</span><h2>In this room</h2></div><button class="dots-button" id="panelMore">•••</button></div>
+      <div class="people-card"><div class="people-faces"><span class="face-chip">👧🏽</span><span class="face-chip second">🧒🏾</span><span class="face-chip pet-chip">🐱</span></div><div class="people-info"><b>Story crew</b><small>2 friends · 1 fluffy sidekick</small></div><button class="tiny-plus" id="addCharacter">＋</button></div>
+      <div class="story-prompt"><div class="prompt-icon">✦</div><div><b id="storyPromptTitle">A slow, sunny day</b><p id="storyPrompt">What are your friends dreaming up today?</p><button id="newPrompt" class="text-button">Give me an idea <span>↗</span></button></div></div>
+      <div class="object-section"><div class="section-title"><b>Little things to try</b><button class="text-button" id="allObjects">See all</button></div><div class="quick-objects" id="quickObjects"></div></div>
+      <div class="recent-card"><span class="recent-icon">✨</span><div><b>Something special</b><small>There might be a secret in this room…</small></div><button class="arrow-button" id="secretButton">→</button></div>
+      <div class="panel-footer"><span>🌱</span><span>Little worlds grow with you.</span></div>
+    </aside>
+  </section>
+</main>
+</div>
+</div>
+<div id="modalRoot"></div>
+<div class="toast" id="globalToast"></div>
+<script src="game.js"></script>
+</body>
+</html>
